@@ -1,0 +1,31 @@
+#!/bin/bash
+#
+# Example event script: runs before every backup job starts, while the plugin is enabled.
+#
+# Naming: files in src/Events/ are named <Listener>_<method>, for example Backup_onStart, Backup_onEnd,
+# Backup_onAccountStart, Backup_onAccountEnd, Restore_onStart, Restore_onEnd, Destination_onCreate,
+# Destination_onModify and Destination_onDelete. Names are case sensitive. A file with any other name is
+# ignored (the name "BackupEventListener_onStart" used by older templates is ignored too).
+#
+# Exit code: a non-zero exit code is an error. For Backup_onStart it aborts the backup job, and the text written
+# to stderr (or the last line of stdout when stderr is empty) is logged as the reason.
+#
+# Scope: the script runs for all backup jobs, not only the jobs that use this destination. Compare $6 with your
+# destination ids if you only care about this destination.
+#
+# Arguments for Backup_onStart:
+#   $1 backup job id
+#   $2 backup job name
+#   $3 backup job type (number)
+#   $4 backup job "contains" bit mask (number)
+#   $5 backup job structure (number)
+#   $6 destination ids of the job, comma separated
+#   $7 start time (unix timestamp)
+#   $8 log id
+#
+# Good practice: quote every argument you use ("$1") and validate it before passing it to other commands.
+# Prefer the ids ($1, $6) over the free-text job name ($2).
+#
+# This example has no pre-backup logic and lets every backup start.
+
+exit 0

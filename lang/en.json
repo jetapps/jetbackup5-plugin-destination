@@ -1,3 +1,4 @@
 {
-  "test": "Testing"
+  "Backup Directory": "Backup Directory",
+  "Full path of the directory on this server where backups will be stored.": "Full path of the directory on this server where backups will be stored."
 }

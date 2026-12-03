@@ -1,1 +1,14 @@
 #!/bin/bash
+#
+# Optional. Runs when the plugin is installed while a plugin with the same id is already installed.
+# Installing a lower version than the installed one is refused before this script runs.
+#
+#   $1  the new plugin version (config.ini "version" of the package being installed)
+#   $2  the plugin version installed until now
+#
+# It runs after the new plugin files are in place. A non-zero exit code fails the update and the text written
+# to stderr is shown as the error.
+#
+# Use it to migrate settings or data between plugin versions. This example needs none.
+
+exit 0

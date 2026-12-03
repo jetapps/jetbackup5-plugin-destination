@@ -1,1 +1,12 @@
 #!/bin/bash
+#
+# Optional. Intended for cleanup when the plugin is uninstalled.
+#
+#   $1  the installed plugin version
+#
+# Do not rely on scripts/uninstall for required cleanup. Its exit code is ignored, and the plugin files are
+# removed either way.
+#
+# Uninstalling the plugin never deletes backup data on the storage. This example needs no cleanup.
+
+exit 0

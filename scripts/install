@@ -1,1 +1,12 @@
 #!/bin/bash
+#
+# Optional. Runs once when the plugin is installed for the first time.
+#
+#   $1  the plugin version being installed (config.ini "version")
+#
+# It runs after the plugin files (src/, media/, lang/, scripts/) are in place. A non-zero exit code fails the
+# installation and the text written to stderr is shown as the error.
+#
+# Use it for one-time setup that the PHP code cannot do on demand. This example needs none.
+
+exit 0
