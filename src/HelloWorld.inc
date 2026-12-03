@@ -129,6 +129,8 @@ class HelloWorld extends DestinationWrapper {
 	 * Open the connection to the storage and check that it is usable (login, bucket/container exists, ...).
 	 * Called before jobs that use the destination, and on create/modify right after register().
 	 * JetBackup retries it up to 3 times when it throws ConnectionException.
+	 * When isReadOnly() is true, JetBackup only reads from the destination, so skip checks that need write
+	 * access (for example a test upload, or Object Lock checks on a locked bucket).
 	 *
 	 * @return void
 	 * @throws ConnectionException When the storage cannot be reached or the credentials are wrong

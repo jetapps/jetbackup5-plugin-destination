@@ -95,7 +95,8 @@ interface (as the 2024 template did) cannot be loaded and fails with
 `DestinationWrapper` already provides `getName()`, `getId()`, `getLogController()`,
 `setLogController()`, `setSerializedData()` / `getSerializedData()` (JSON of
 `setData()` / `getData()`), `save()`, `load()`, `isAPI()`, `setImmutable()` / `isImmutable()`,
-`setObjectLockDays()` / `getObjectLockDays()` and `extendObjectLock()` (returns 0).
+`setObjectLockDays()` / `getObjectLockDays()`, `setReadOnly()` / `isReadOnly()` and
+`extendObjectLock()` (returns 0).
 
 Methods the plugin implements (exact signatures and details are in the docblocks of
 `src/HelloWorld.inc`):
@@ -139,6 +140,16 @@ Notes:
 * JetBackup does not pass `$data` to `dirExists()`, `createDir()`, `removeDir()` and
   `listDir()`, and does not use the return value of `createDir()`.
 * Validate every option in `validateFields()`, for example reject paths that contain `..`.
+* **Read-only destinations**: an administrator can mark a destination as read-only. JetBackup
+  then never assigns it to backup or clone jobs, and uses it only to read backups (for example
+  to restore from a storage that is locked against writes). `isReadOnly()` returns this setting
+  in `connect()`, so skip any check that needs write access when it is `true`. The template does
+  not call `isReadOnly()`; if your plugin does, set `min_version` to the JetBackup version of this
+  tag, because older versions do not have the method.
+* **Option names**: only root can save a destination that has a non-empty option named
+  `privatekey`. Use that name only for an option that holds the path of a key file on the
+  server. An option value of the wrong type (for example a list where text is expected) is
+  rejected with "Invalid data provided for field 'options'".
 
 ## GUI (media/)
 
